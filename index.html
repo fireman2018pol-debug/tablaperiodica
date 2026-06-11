@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <title>Taula Periòdica Perfecta</title>
+  <style>
+    /* CONFIGURACIÓ GENERAL */
+    table {
+      border-collapse: collapse;
+      border: none;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 20px auto;
+      background-color: #ffffff;
+    }
+
+    /* CONFIGURACIÓ DE CADA CASELLA (ELEMENT) */
+    td {
+      border: 1px solid #aaaaaa; /* Línies interiors fines de color gris */
+      width: 60px;
+      height: 60px;
+      padding: 4px;
+      box-sizing: border-box;
+      vertical-align: middle;
+      line-height: 1.2;
+    }
+
+    /* ESTILS PER AL TEXT DE DINS */
+    td .simbol {
+      font-weight: bold;
+      font-size: 16px;
+      display: block;
+    }
+
+    td .nom {
+      font-size: 9px;
+      font-weight: normal;
+      color: #333333;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* CASELLS BUIDES DEL MIG SENSE BORDES */
+    td.buit {
+      border: none !important;
+      background-color: transparent;
+    }
+
+    /* FILA DE SEPARACIÓ PER AL BLOC INFERIOR */
+    tr.espai-bloc-f td {
+      height: 25px;
+      border: none !important;
+    }
+
+    /* CLASSES DE COLORS PER A CADA GRUP */
+    .no-metalls { background-color: #ff9999; }
+    .alcalins { background-color: #ffcc99; }
+    .alcalinoterreos { background-color: #ffffcc; }
+    .metalls-transicio { background-color: #b3ccff; }
+    .altres-metalls { background-color: #cccccc; }
+    .metaloides { background-color: #d9b3ff; }
+    .halogens { background-color: #ffb3ff; }
+    .gasos-nobles { background-color: #b3f0ff; }
+    .lantanids { background-color: #ffb3d1; }
+    .actinids { background-color: #ffcbd3; }
+
+    /* ======================================================= */
+    /* INTERFÍCIE EXTERIOR GRUIXUDA SENSE INTERSECCIONS INTERNES */
+    /* ======================================================= */
+    .v-esq { border-left: 4px solid #000000 !important; }
+    .v-dret { border-right: 4px solid #000000 !important; }
+    .v-dalt { border-top: 4px solid #000000 !important; }
+    .v-baix { border-bottom: 4px solid #000000 !important; }
+  </style>
+</head>
+<body>
+
+  <table>
+    <tr>
+      <td class="no-metalls v-esq v-dalt v-dret">
+        <span class="simbol">H</span><span class="nom">Hidrogen</span>
+      </td>
+      <td colspan="16" class="buit"></td>
+      <td class="gasos-nobles v-esq v-dalt v-dret">
+        <span class="simbol">He</span><span class="nom">Heli</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td class="alcalins v-esq v-dalt">
+        <span class="simbol">Li</span><span class="nom">Liti</span>
+      </td>
+      <td class="alcalinoterreos v-dalt v-dret">
+        <span class="simbol">Be</span><span class="nom">Beril·li</span>
+      </td>
+      <td colspan="10" class="buit"></td>
+      <td class="metaloides v-esq v-dalt">
+        <span class="simbol">B</span><span class="nom">Bor</span>
+      </td>
+      <td class="no-metalls v-dalt">
+        <span class="simbol">C</span><span class="nom">Carboni</span>
+      </td>
+      <td class="no-metalls v-dalt">
+        <span class="simbol">N</span><span class="nom">Nitrogen</span>
+      </td>
+      <td class="no-metalls v-dalt">
+        <span class="simbol">O</span><span class="nom">Oxigen</span>
+      </td>
+      <td class="halogens v-dalt">
+        <span class="simbol">F</span><span class="nom">Fluor</span>
+      </td>
+      <td class="gasos-nobles v-dret v-dalt">
+        <span class="simbol">Ne</span><span class="nom">Neó</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td class="alcalins v-esq">
+        <span class="simbol">Na</span><span class="nom">Sodi</span>
+      </td>
+      <td class="alcalinoterreos v-dret">
+        <span class="simbol">Mg</span><span class="nom">Magnesi</span>
+      </td>
+      <td colspan="10" class="buit"></td>
+      <td class="altres-metalls v-esq">
+        <span class="simbol">Al</span><span class="nom">Alumini</span>
+      </td>
+      <td class="metaloides">
+        <span class="simbol">Si</span><span class="nom">Silici</span>
+      </td>
+      <td class="no-metalls">
+        <span class="simbol">P</span><span class="nom">Fòsfor</span>
+      </td>
+      <td class="no-metalls">
+        <span class="simbol">S</span><span class="nom">Sofre</span>
+      </td>
+      <td class="halogens">
+        <span class="simbol">Cl</span><span class="nom">Clor</span>
+      </td>
+      <td class="gasos-nobles v-dret">
+        <span class="simbol">Ar</span><span class="nom">Argó</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td class="alcalins v-esq">
+        <span class="simbol">K</span><span class="nom">Potassi</span>
+      </td>
+      <td class="alcalinoterreos">
+        <span class="simbol">Ca</span><span class="nom">Calci</span>
+      </td>
+      <td class="metalls-transicio v-dalt">
+        <span class="simbol">Sc</span><span class="nom">Escandi</span>
+      </td>
+      <td class="metalls-transicio v-dalt">
+        <span class="simbol">Ti</span><span class="nom">Titani</span>
+      </td>
+      <td class="metalls-transicio v-dalt">
+        <span class="simbol">V</span><span class="nom">Vanadi</span>
+      </td>
+      <td class="metalls-transicio v-dalt">
+        <span class="simbol">Cr</span><span class="nom">Crom</span>
+      </td>
+      <td class="metalls-transicio v-dalt">
+        <span class="simbol">Mn</span><span class="nom">Manganès</span>
+      </td>
+      <td class="metalls-transicio v-dalt">
+        <span class="simbol">Fe</span><span class="nom">Ferro</span>
+      </td>
+      <td class="metalls-transicio v-dalt">
+        <span class="simbol">Co</span><span class="nom">Cobalt</span>
+      </td>
+      <td class="metalls-transicio v-dalt">
+        <span class="simbol">Ni</span><span class="nom">Níquel</span>
+      </td>
+      <td class="metalls-transicio v-dalt">
+        <span class="simbol">Cu</span><span class="nom">Coure</span>
+      </td>
+      <td class="metalls-transicio v-dalt">
+        <span class="simbol">Zn</span><span class="nom">Zinc</span>
+      </td>
+      <td class="altres-metalls">
+        <span class="simbol">Ga</span><span class="nom">Gal·li</span>
+      </td>
+      <td class="metaloides">
+        <span class="simbol">Ge</span><span class="nom">Germani</span>
+      </td>
+      <td class="metaloides">
+        <span class="simbol">As</span><span class="nom">Arsènic</span>
+      </td>
+      <td class="no-metalls">
+        <span class="simbol">Se</span><span class="nom">Seleni</span>
+      </td>
+      <td class="halogens">
+        <span class="simbol">Br</span><span class="nom">Brom</span>
+      </td>
+      <td class="gasos-nobles v-dret">
+        <span class="simbol">Kr</span><span class="nom">Kriptó</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td class="alcalins v-esq">
+        <span class="simbol">Rb</span><span class="nom">Rubidi</span>
+      </td>
+      <td class="alcalinoterreos">
+        <span class="simbol">Sr</span><span class="nom">Estronci</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Y</span><span class="nom">Itri</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Zr</span><span class="nom">Zirconi</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Nb</span><span class="nom">Niobi</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Mo</span><span class="nom">Molibdè</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Tc</span><span class="nom">Tecneci</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Ru</span><span class="nom">Ruteni</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Rh</span><span class="nom">Rodi</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Pd</span><span class="nom">Pal·ladi</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Ag</span><span class="nom">Plata</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Cd</span><span class="nom">Cadmi</span>
+      </td>
+      <td class="altres-metalls">
+        <span class="simbol">In</span><span class="nom">Indi</span>
+      </td>
+      <td class="altres-metalls">
+        <span class="simbol">Sn</span><span class="nom">Estany</span>
+      </td>
+      <td class="metaloides">
+        <span class="simbol">Sb</span><span class="nom">Antimoni</span>
+      </td>
+      <td class="metaloides">
+        <span class="simbol">Te</span><span class="nom">Tel·luri</span>
+      </td>
+      <td class="halogens">
+        <span class="simbol">I</span><span class="nom">Iode</span>
+      </td>
+      <td class="gasos-nobles v-dret">
+        <span class="simbol">Xe</span><span class="nom">Xenó</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td class="alcalins v-esq">
+        <span class="simbol">Cs</span><span class="nom">Cesi</span>
+      </td>
+      <td class="alcalinoterreos">
+        <span class="simbol">Ba</span><span class="nom">Bari</span>
+      </td>
+      <td class="lantanids">
+        <span class="simbol">Lu</span><span class="nom">Luteci</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Hf</span><span class="nom">Hafni</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Ta</span><span class="nom">Tàntal</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">W</span><span class="nom">Tungstè</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Re</span><span class="nom">Reni</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Os</span><span class="nom">Osmi</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Ir</span><span class="nom">Iridi</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Pt</span><span class="nom">Platí</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Au</span><span class="nom">Or</span>
+      </td>
+      <td class="metalls-transicio">
+        <span class="simbol">Hg</span><span class="nom">Mercuri</span>
+      </td>
+      <td class="altres-metalls">
+        <span class="simbol">Tl</span><span class="nom">Tal·li</span>
+      </td>
+      <td class="altres-metalls">
+        <span class="simbol">Pb</span><span class="nom">Plom</span>
+      </td>
+      <td class="altres-metalls">
+        <span class="simbol">Bi</span><span class="nom">Bismut</span>
+      </td>
+      <td class="altres-metalls">
+        <span class="simbol">Po</span><span class="nom">Poloni</span>
+      </td>
+      <td class="halogens">
+        <span class="simbol">At</span><span class="nom">Àstat</span>
+      </td>
+      <td class="gasos-nobles v-dret">
+        <span class="simbol">Rn</span><span class="nom">Radó</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td class="alcalins v-esq v-baix">
+        <span class="simbol">Fr</span><span class="nom">Franci</span>
+      </td>
+      <td class="alcalinoterreos v-baix">
+        <span class="simbol">Ra</span><span class="nom">Radi</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Lr</span><span class="nom">Lawrenci</span>
+      </td>
+      <td class="metalls-transicio v-baix">
+        <span class="simbol">Rf</span><span class="nom">Rutherfordi</span>
+      </td>
+      <td class="metalls-transicio v-baix">
+        <span class="simbol">Db</span><span class="nom">Dubni</span>
+      </td>
+      <td class="metalls-transicio v-baix">
+        <span class="simbol">Sg</span><span class="nom">Seaborgi</span>
+      </td>
+      <td class="metalls-transicio v-baix">
+        <span class="simbol">Bh</span><span class="nom">Bohri</span>
+      </td>
+      <td class="metalls-transicio v-baix">
+        <span class="simbol">Hs</span><span class="nom">Hassi</span>
+      </td>
+      <td class="metalls-transicio v-baix">
+        <span class="simbol">Mt</span><span class="nom">Meitneri</span>
+      </td>
+      <td class="metalls-transicio v-baix">
+        <span class="simbol">Ds</span><span class="nom">Darmstadti</span>
+      </td>
+      <td class="metalls-transicio v-baix">
+        <span class="simbol">Rg</span><span class="nom">Roentgeni</span>
+      </td>
+      <td class="metalls-transicio v-baix">
+        <span class="simbol">Cn</span><span class="nom">Copernici</span>
+      </td>
+      <td class="altres-metalls v-baix">
+        <span class="simbol">Nh</span><span class="nom">Nihoni</span>
+      </td>
+      <td class="altres-metalls v-baix">
+        <span class="simbol">Fl</span><span class="nom">Flerovi</span>
+      </td>
+      <td class="altres-metalls v-baix">
+        <span class="simbol">Mc</span><span class="nom">Moscovi</span>
+      </td>
+      <td class="altres-metalls v-baix">
+        <span class="simbol">Lv</span><span class="nom">Livermori</span>
+      </td>
+      <td class="halogens v-baix">
+        <span class="simbol">Ts</span><span class="nom">Tennessi</span>
+      </td>
+      <td class="gasos-nobles v-dret v-baix">
+        <span class="simbol">Og</span><span class="nom">Oganessó</span>
+      </td>
+    </tr>
+
+    <tr class="espai-bloc-f">
+      <td colspan="18" class="buit"></td>
+    </tr>
+
+    <tr>
+      <td colspan="2" class="buit"></td>
+      <td class="lantanids v-esq v-dalt">
+        <span class="simbol">La</span><span class="nom">Lantà</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Ce</span><span class="nom">Ceri</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Pr</span><span class="nom">Praseodi</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Nd</span><span class="nom">Neodi</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Pm</span><span class="nom">Prometi</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Sm</span><span class="nom">Samari</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Eu</span><span class="nom">Europi</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Gd</span><span class="nom">Gadolini</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Tb</span><span class="nom">Terbi</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Dy</span><span class="nom">Disprosi</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Ho</span><span class="nom">Holmi</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Er</span><span class="nom">Erbi</span>
+      </td>
+      <td class="lantanids v-dalt">
+        <span class="simbol">Tm</span><span class="nom">Tuli</span>
+      </td>
+      <td class="lantanids v-dret v-dalt">
+        <span class="simbol">Yb</span><span class="nom">Iterbi</span>
+      </td>
+      <td colspan="2" class="buit"></td>
+    </tr>
+
+    <tr>
+      <td colspan="2" class="buit"></td>
+      <td class="actinids v-esq v-baix">
+        <span class="simbol">Ac</span><span class="nom">Actini</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Th</span><span class="nom">Tori</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Pa</span><span class="nom">Protoactini</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">U</span><span class="nom">Urani</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Np</span><span class="nom">Neptuni</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Pu</span><span class="nom">Plutoni</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Am</span><span class="nom">Americi</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Cm</span><span class="nom">Curi</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Bk</span><span class="nom">Berkeli</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Cf</span><span class="nom">Californi</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Es</span><span class="nom">Einsteini</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Fm</span><span class="nom">Fermi</span>
+      </td>
+      <td class="actinids v-baix">
+        <span class="simbol">Md</span><span class="nom">Mendelevi</span>
+      </td>
+      <td class="actinids v-dret v-baix">
+        <span class="simbol">No</span><span class="nom">Nobeli</span>
+      </td>
+      <td colspan="2" class="buit"></td>
+    </tr>
+  </table>
+
+</body>
+</html>
